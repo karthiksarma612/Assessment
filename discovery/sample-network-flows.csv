@@ -1,0 +1,7 @@
+source,destination,port,protocol,direction,frequency,migration_wave,disposition
+internet,nginx,8080,tcp,inbound,continuous,wave-1,allow
+nginx,app,8080,tcp,inbound,continuous,wave-1,allow
+app,mysql,3306,tcp,outbound,continuous,wave-1,allow
+app,mock-external-api,9000,tcp,outbound,intermittent,wave-1,allow
+app,smtp-mock,1025,tcp,outbound,intermittent,wave-1,allow
+app,package-feeds,443,tcp,outbound,build-time,wave-0,allow

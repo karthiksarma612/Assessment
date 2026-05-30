@@ -1,0 +1,4 @@
+# Reusable build template placeholder
+steps:
+  - script: echo "Build template"
+    displayName: Build

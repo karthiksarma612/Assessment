@@ -1,0 +1,30 @@
+name: container-build-and-validate
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: spring-petclinic
+  DOCKERFILE: docker/Dockerfile.spring-petclinic
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -f "$DOCKERFILE" -t "$IMAGE_NAME:${{ github.sha }}" .
+      - name: Image scan placeholder
+        run: echo "Add Trivy/Defender scan here"
+
+  validate:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test placeholder
+        run: |
+          chmod +x validation/smoke_test.sh
+          APP_BASE_URL=http://example.local ./validation/smoke_test.sh || true

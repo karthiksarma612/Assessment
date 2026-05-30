@@ -1,0 +1,4 @@
+# Reusable rollback template placeholder
+steps:
+  - script: echo "Rollback template"
+    displayName: Rollback

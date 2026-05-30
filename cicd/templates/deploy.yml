@@ -1,0 +1,4 @@
+# Reusable deploy template placeholder
+steps:
+  - script: echo "Deploy template"
+    displayName: Deploy

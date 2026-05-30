@@ -1,0 +1,4 @@
+# Reusable validate template placeholder
+steps:
+  - script: echo "Validate template"
+    displayName: Validate
