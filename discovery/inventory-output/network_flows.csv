@@ -1,0 +1,4 @@
+source,destination,port,protocol,direction,wave,disposition
+app,mysql,3306,tcp,outbound,wave-1,allow
+app,mock-external-api,9000,tcp,outbound,wave-1,allow
+internet,nginx,8080,tcp,inbound,wave-1,allow

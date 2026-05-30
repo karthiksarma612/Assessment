@@ -1,0 +1,49 @@
+flowchart LR
+    subgraph OnPrem[On-Prem Source Zone]
+      User[User Traffic] --> LB[NGINX / Load Balancer]
+      LB --> AppVM[Monolith App Container]
+      AppVM --> SrcDB[(Source DB VM)]
+      AppVM --> ExtAPI[External API]
+      AppVM --> SMTP[SMTP Endpoint]
+      CICD[CI/CD Runner] --> AppVM
+    end
+
+    subgraph Discovery[Discovery Zone]
+      Crawl[Dependency Crawler]
+      Inv[DB Inventory Scripts]
+      Flows[Network Flows]
+      Risk[Risk Register]
+    end
+
+    subgraph Azure[Azure Landing Zone]
+      AGW[Application Gateway / Ingress]
+      Runtime[App Service / ACA / AKS]
+      ACR[Azure Container Registry]
+      KV[Key Vault]
+      NAT[NAT Gateway / Firewall]
+      LA[Log Analytics]
+    end
+
+    subgraph ManagedDB[Managed Database Zone]
+      SQLDB[Azure SQL DB / MI]
+      MySQLF[MySQL Flexible Server]
+      PGF[PostgreSQL Flexible Server]
+      PE[Private Endpoints + Private DNS]
+    end
+
+    subgraph Migration[Migration Zone]
+      DMS[Azure DMS]
+      Blob[Blob Storage Backups]
+      Validate[Validation Automation]
+      Gate[Cutover Gate]
+    end
+
+    Discovery --> Migration
+    OnPrem --> Migration
+    Migration --> ManagedDB
+    ACR --> Runtime
+    Runtime --> ManagedDB
+    Runtime --> KV
+    Runtime --> LA
+    Runtime --> NAT
+    AGW --> Runtime

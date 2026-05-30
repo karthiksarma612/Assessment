@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-05-30T20:19:48.487645+00:00",
+  "root": "/workspaces/Assessment",
+  "summary": {
+    "total_matches": 25,
+    "db_config_matches": 22,
+    "egress_matches": 3
+  },
+  "matches": [
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 19,
+      "content": "SPRING_PROFILES_ACTIVE: mysql",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 20,
+      "content": "DB_HOST: mysql",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 21,
+      "content": "DB_PORT: \"3306\"",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 22,
+      "content": "DB_NAME: petclinic",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 23,
+      "content": "DB_USER: petclinic",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 24,
+      "content": "DB_PASSWORD: petclinic",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 25,
+      "content": "http://mock-external-api:9000",
+      "category": "egress_endpoint"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 29,
+      "content": "- mysql",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 33,
+      "content": "mysql:",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 34,
+      "content": "image: mysql:8.0",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 35,
+      "content": "command: --default-authentication-plugin=mysql_native_password",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 37,
+      "content": "MYSQL_ROOT_PASSWORD: root",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 38,
+      "content": "MYSQL_DATABASE: petclinic",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 39,
+      "content": "MYSQL_USER: petclinic",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 40,
+      "content": "MYSQL_PASSWORD: petclinic",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 44,
+      "content": "- mysql_data:/var/lib/mysql",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/docker-compose.onprem.yml",
+      "line": 59,
+      "content": "mysql_data:",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/Dockerfile.python",
+      "line": 3,
+      "content": "COPY apps/python-postgres-app/requirements.txt /tmp/requirements.txt",
+      "category": "db_config"
+    },
+    {
+      "file": "docker/Dockerfile.python",
+      "line": 5,
+      "content": "COPY apps/python-postgres-app/ ./",
+      "category": "db_config"
+    },
+    {
+      "file": "discovery/postgres_inventory.sql",
+      "line": 1,
+      "content": "-- PostgreSQL inventory script",
+      "category": "db_config"
+    },
+    {
+      "file": "discovery/sqlserver_inventory.sql",
+      "line": 14,
+      "content": "SELECT DB_NAME() AS db_name, compatibility_level FROM sys.databases WHERE name = DB_NAME();",
+      "category": "db_config"
+    },
+    {
+      "file": "discovery/mysql_inventory.sql",
+      "line": 1,
+      "content": "-- MySQL inventory script",
+      "category": "db_config"
+    },
+    {
+      "file": "discovery/mysql_inventory.sql",
+      "line": 15,
+      "content": "SELECT user, host FROM mysql.user;",
+      "category": "db_config"
+    },
+    {
+      "file": "cicd/azure-pipelines.yml",
+      "line": 32,
+      "content": "http://example.local",
+      "category": "egress_endpoint"
+    },
+    {
+      "file": ".github/workflows/github-actions-container-deploy.yml",
+      "line": 30,
+      "content": "http://example.local",
+      "category": "egress_endpoint"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import csv
 import json
 import re
 from dataclasses import dataclass, asdict
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Iterable
 
@@ -42,7 +43,8 @@ DB_HINTS = re.compile(
     re.IGNORECASE,
 )
 
-EGRESS_HINTS = re.compile(r"https?://[\w.-]+(:\d+)?(/[\w./-]*)?", re.IGNORECASE)
+# Keep endpoint matching broad enough for config files but return full URL strings.
+EGRESS_HINTS = re.compile(r"https?://[\w.-]+(?::\d+)?(?:/[\w./-]*)?", re.IGNORECASE)
 
 
 @dataclass
@@ -90,7 +92,7 @@ def write_outputs(matches: list[Match]) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     app_inventory = {
-        "generated_at": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        "generated_at": datetime.now(UTC).isoformat(),
         "root": str(ROOT),
         "summary": {
             "total_matches": len(matches),

@@ -1,0 +1,30 @@
+graph TD
+    Internet[Internet Users] --> Nginx[NGINX Ingress :8080]
+    Nginx --> App[Monolith App :8080]
+    App --> MySQL[(MySQL Source :3306)]
+    App --> ExternalAPI[Mock External API :9000]
+    App --> SMTP[SMTP Mock :1025]
+
+    subgraph Discovery
+      Crawler[db_dependency_crawler.py]
+      SQLInv[SQL Inventory Scripts]
+      InvOut[Inventory Outputs JSON/CSV]
+    end
+
+    Crawler --> InvOut
+    SQLInv --> InvOut
+
+    subgraph Azure Target Design
+      ACR[Azure Container Registry]
+      Runtime[App Service or ACA or AKS]
+      KV[Azure Key Vault]
+      MySQLFlex[Azure Database for MySQL Flexible Server]
+      DMS[Azure DMS]
+      LogA[Log Analytics]
+    end
+
+    Runtime --> MySQLFlex
+    Runtime --> KV
+    Runtime --> LogA
+    DMS --> MySQLFlex
+    ACR --> Runtime

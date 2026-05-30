@@ -1,0 +1,8 @@
+platform,database,schema,object_type,object_name,row_count_or_size,notes
+mysql,petclinic,petclinic,tables,owners,10,Sample baseline placeholder
+mysql,petclinic,petclinic,tables,pets,15,Sample baseline placeholder
+mysql,petclinic,petclinic,tables,visits,30,Sample baseline placeholder
+mysql,petclinic,petclinic,views,owner_pets,,To be captured from source runtime
+mysql,petclinic,petclinic,triggers,pet_audit_trigger,,To be captured from source runtime
+postgres,appdb,public,tables,customers,0,Optional PostgreSQL track placeholder
+sqlserver,AdventureWorks,Sales,tables,SalesOrderHeader,0,Optional SQL Server track placeholder
